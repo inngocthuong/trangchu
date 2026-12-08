@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản Trị Thiệp Cưới | Admin Dashboard</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Firebase SDK (v9 Compat) -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            moss: { DEFAULT: '#26332a', dark: '#1b241e' },
+            gold: { DEFAULT: '#b58b2f', dark: '#8c681b' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+  /* Khung bao ngoài để đẩy các nút sang phải */
+  .action-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    width: 100%;
+    justify-content: right;
+    flex-wrap: wrap;
+  }
+
+  /* Giao diện của từng nút */
+  .home-btn { 
+    background-color: #172821; 
+    font-family: 'Montserrat', sans-serif;
+    border: 1px solid #f1c40f;
+    color: rgb(255, 255, 255); 
+    text-decoration: none; 
+    padding: 8px 15px; 
+    border-radius: 10px; 
+    font-weight: 500; 
+    display: inline-block; 
+    margin-bottom: 20px; 
+    transition: background-color 0.3s ease; 
+  }
+
+  /* Đổi màu khi rê chuột vào */
+  .home-btn:hover {
+    background-color: #315c4a;
+    color: white;
+  }
+  </style>
+</head>
+<body class="bg-stone-100 text-stone-800 font-sans min-h-screen py-10 px-4">
+
+  <div class="max-w-3xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-stone-200">
+    <div class="bg-[#26332a] text-white p-6 flex justify-between items-center border-b border-gold/40">
+      <div>
+        <h1 class="text-xl font-bold tracking-wide">QUẢN TRỊ THIỆP CƯỚI THEO ID</h1>
+        <p class="text-xs text-stone-300 mt-0.5">Mỗi khách hàng một ID riêng biệt, không lo bị ghi đè</p>
+      </div>
+    </div>
+
+    <div class="p-6 sm:p-8 space-y-8 text-sm">
+      
+      <!-- KHU VỰC NHẬP ID THIỆP -->
+      <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl space-y-3">
+        <h2 class="font-bold text-amber-900 uppercase text-xs tracking-wider flex items-center gap-2">
+          <i class="fas fa-id-card text-gold"></i> Nhập ID Thiệp Khách Hàng
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <input type="text" id="inviteIdInput" placeholder="Ví dụ: thiep-khach-a, khach-b..." class="w-full p-2.5 border rounded-lg text-xs font-mono bg-white">
+          </div>
+          <div>
+            <button type="button" onclick="loadInviteData()" class="w-full bg-gold hover:bg-gold-dark text-white font-bold py-2.5 rounded-lg text-xs uppercase tracking-wider transition shadow">
+              Tải Dữ Liệu
+            </button>
+          </div>
+        </div>
+        <p class="text-[11px] text-amber-800 italic">* Nhập ID của khách rồi bấm "Tải Dữ Liệu" để chỉnh sửa, hoặc nhập ID mới hoàn toàn để tạo thiệp mới cho khách tiếp theo.</p>
+      </div>
+
+      <div class="action-buttons">
+        <a href="https://postimages.org/vi/" class="home-btn" target="_blank" rel="noopener noreferrer">⬆️ Tải ảnh lên</a>
+        <a href="quan-ly-link-album-map.html" class="home-btn" target="_blank" rel="noopener noreferrer">🖼️ Ảnh &amp; ♫ Nhạc</a>
+        <a href="https://console.firebase.google.com/project/thiep-cuoi-online-fa5d4/firestore/databases/-default-/data/~2Frsvp_mau_06~2FaFG7kqTAYHDexZnTOji4" class="home-btn" target="_blank" rel="noopener noreferrer">🔥 Firebase</a>
+      </div>
+
+      <!-- 1. THÔNG TIN THÂN TỘC 2 BÊN -->
+      <div class="space-y-4">
+        <h2 class="font-bold text-[#26332a] uppercase text-xs tracking-wider border-b pb-2 flex items-center gap-2">
+          <i class="fas fa-users text-gold"></i> 1. Thông Tin Hai Bên Gia Đình
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-stone-50 p-4 rounded-xl border space-y-3">
+            <p class="font-bold text-xs text-gold uppercase">Nhà Trai</p>
+            <div>
+              <label class="block text-xs font-medium text-stone-600 mb-1">Tên Chú Rể</label>
+              <input type="text" id="cfg-groom" value="Minh Quân" class="w-full p-2.5 border rounded-lg text-xs">
+            </div>
+            <div class="upload-field-wrap">
+              <label class="block text-xs font-medium text-stone-600 mb-1">Link Ảnh Chú Rể (1:1)</label>
+              <div class="flex gap-1.5 items-center">
+                <input type="text" id="cfg-groom-img" class="flex-1 min-w-0 p-2.5 border rounded-lg text-xs">
+                <button type="button" onclick="triggerUpload('fileGroomImg')" class="bg-[#172821] hover:bg-[#315c4a] border border-[#f1c40f] disabled:opacity-60 text-white font-semibold px-2.5 py-2.5 rounded-lg text-xs whitespace-nowrap">🖼️ Chọn ảnh</button>
+              </div>
+              <div id="status_cfg-groom-img" class="upload-status text-[11px] text-sky-600 mt-1 min-h-[16px]"></div>
+              <input type="file" id="fileGroomImg" accept="image/*" class="hidden" onchange="handleFileSelect(this, 'cfg-groom-img')">
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-medium text-stone-600 mb-1">Thân Phụ</label>
+                <input type="text" id="cfg-father-groom" class="w-full p-2.5 border rounded-lg text-xs">
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-stone-600 mb-1">Thân Mẫu</label>
+                <input type="text" id="cfg-mother-groom" class="w-full p-2.5 border rounded-lg text-xs">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-stone-600 mb-1">Địa Chỉ Nhà Trai</label>
+              <input type="text" id="cfg-address-groom" class="w-full p-2.5 border rounded-lg text-xs">
+            </div>
+          </div>
+
+          <div class="bg-stone-50 p-4 rounded-xl border space-y-3">
+            <p class="font-bold text-xs text-gold uppercase">Nhà Gái</p>
+            <div>
+              <label class="block text-xs font-medium text-stone-600 mb-1">Tên Cô Dâu</label>
+              <input type="text" id="cfg-bride" value="Ngọc Hân" class="w-full p-2.5 border rounded-lg text-xs">
+            </div>
+            <div class="upload-field-wrap">
+              <label class="block text-xs font-medium text-stone-600 mb-1">Link Ảnh Cô Dâu (1:1)</label>
+              <div class="flex gap-1.5 items-center">
+                <input type="text" id="cfg-bride-img" class="flex-1 min-w-0 p-2.5 border rounded-lg text-xs">
+                <button type="button" onclick="triggerUpload('fileBrideImg')" class="bg-[#172821] hover:bg-[#315c4a] border border-[#f1c40f] disabled:opacity-60 text-white font-semibold px-2.5 py-2.5 rounded-lg text-xs whitespace-nowrap">🖼️ Chọn ảnh</button>
+              </div>
+              <div id="status_cfg-bride-img" class="upload-status text-[11px] text-sky-600 mt-1 min-h-[16px]"></div>
+              <input type="file" id="fileBrideImg" accept="image/*" class="hidden" onchange="handleFileSelect(this, 'cfg-bride-img')">
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-medium text-stone-600 mb-1">Thân Phụ</label>
+                <input type="text" id="cfg-father-bride" class="w-full p-2.5 border rounded-lg text-xs">
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-stone-600 mb-1">Thân Mẫu</label>
+                <input type="text" id="cfg-mother-bride" class="w-full p-2.5 border rounded-lg text-xs">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-stone-600 mb-1">Địa Chỉ Nhà Gái</label>
+              <input type="text" id="cfg-address-bride" class="w-full p-2.5 border rounded-lg text-xs">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. THỜI GIAN, ĐỊA ĐIỂM & MAPS -->
+      <div class="space-y-4">
+        <h2 class="font-bold text-[#26332a] uppercase text-xs tracking-wider border-b pb-2 flex items-center gap-2">
+          <i class="fas fa-clock text-gold"></i> 2. Thời Gian, Địa Điểm &amp; Google Maps
+        </h2>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-stone-700 mb-1">Ngày Đếm Ngược (YYYY-MM-DD)</label>
+            <input type="date" id="cfg-date" value="2026-04-07" class="w-full p-2.5 border rounded-lg text-xs">
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-700 mb-1">Link Google Maps</label>
+            <input type="url" id="cfg-map-url" class="w-full p-2.5 border rounded-lg text-xs">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-stone-50 p-3.5 rounded-xl border space-y-2">
+            <p class="font-bold text-xs text-gold uppercase">Lễ Thành Hôn</p>
+            <div>
+              <label class="block text-[11px] font-medium mb-1">Thời Gian</label>
+              <input type="text" id="cfg-event-time" value="09:00 - 07/04/2026" class="w-full p-2 border rounded text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium mb-1">Tên Địa Điểm</label>
+              <input type="text" id="cfg-event-loc" value="Tư Gia Nhà Nam" class="w-full p-2 border rounded text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium mb-1">Địa Chỉ Chi Tiết</label>
+              <input type="text" id="cfg-event-addr" class="w-full p-2 border rounded text-xs">
+            </div>
+          </div>
+
+          <div class="bg-stone-50 p-3.5 rounded-xl border space-y-2">
+            <p class="font-bold text-xs text-gold uppercase">Tiệc Mừng Cưới</p>
+            <div>
+              <label class="block text-[11px] font-medium mb-1">Thời Gian</label>
+              <input type="text" id="cfg-party-time" value="18:00 - 07/04/2026" class="w-full p-2 border rounded text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium mb-1">Tên Nhà Hàng</label>
+              <input type="text" id="cfg-party-loc" value="Trung Tâm Luxury Palace" class="w-full p-2 border rounded text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium mb-1">Địa Chỉ Chi Tiết</label>
+              <input type="text" id="cfg-party-addr" class="w-full p-2 border rounded text-xs">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. NHẠC NỀN & ALBUM -->
+      <div class="space-y-4">
+        <h2 class="font-bold text-[#26332a] uppercase text-xs tracking-wider border-b pb-2 flex items-center gap-2">
+          <i class="fas fa-music text-gold"></i> 3. Nhạc Nền &amp; Album Ảnh
+        </h2>
+        <div class="upload-field-wrap">
+          <label class="block text-xs font-medium text-stone-700 mb-1">Link Nhạc Nền (.mp3)</label>
+          <div class="flex gap-1.5 items-center">
+            <input type="text" id="cfg-music-url" class="flex-1 min-w-0 p-2.5 border rounded-lg text-xs font-mono">
+            <button type="button" onclick="triggerUpload('fileMusic')" class="bg-[#172821] hover:bg-[#315c4a] border border-[#f1c40f] disabled:opacity-60 text-white font-semibold px-3 py-2.5 rounded-lg text-xs whitespace-nowrap">🎵 Chọn nhạc</button>
+          </div>
+          <div id="status_cfg-music-url" class="upload-status text-[11px] text-sky-600 mt-1 min-h-[16px]"></div>
+          <input type="file" id="fileMusic" accept="audio/*" class="hidden" onchange="handleFileSelect(this, 'cfg-music-url')">
+        </div>
+
+        <div class="upload-field-wrap">
+          <div class="flex justify-between items-center gap-2 flex-wrap mb-1">
+            <label class="block text-xs font-medium text-stone-700">Quản Lý Album Ảnh (Mỗi URL 1 dòng)</label>
+            <button type="button" onclick="triggerUpload('fileAlbumBatch')" class="bg-[#172821] hover:bg-[#315c4a] border border-[#f1c40f] disabled:opacity-60 text-white font-semibold px-3 py-1.5 rounded-lg text-xs whitespace-nowrap">🖼️ Chọn nhiều ảnh album</button>
+          </div>
+          <textarea id="cfg-gallery" rows="4" class="w-full p-2.5 border rounded-lg text-xs font-mono"></textarea>
+          <div id="status_cfg-gallery" class="upload-status text-[11px] text-sky-600 mt-1 min-h-[16px]"></div>
+          <input type="file" id="fileAlbumBatch" accept="image/*" multiple class="hidden" onchange="handleAlbumBatchSelect(this)">
+        </div>
+      </div>
+
+   <!-- 4. NGÂN HÀNG MỪNG CƯỚI (TỰ SINH MÃ QR VIETQR) -->
+      <div class="space-y-4">
+        <h2 class="font-bold text-[#26332a] uppercase text-xs tracking-wider border-b pb-2 flex items-center gap-2">
+          <i class="fas fa-qrcode text-gold"></i> 4. Tài Khoản Ngân Hàng Mừng Cưới (Tự Sinh Mã QR)
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-stone-50 p-3.5 rounded-xl border space-y-2.5">
+            <p class="font-bold text-xs text-gold uppercase">Ngân Hàng Chú Rể</p>
+            <div>
+              <label class="block text-xs font-medium text-stone-700 mb-1">Ngân Hàng (Chọn hoặc nhập mã BIN / tên NH)</label>
+              <input type="text" id="cfg-groom-bank" list="vietqrBankList" placeholder="VD: 970422 hoặc MB, VCB, TCB..." oninput="updateAdminQRPreview16()" class="w-full p-2.5 border rounded-lg text-xs bg-white">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-stone-700 mb-1">STK Chú Rể</label>
+              <input type="text" id="cfg-groom-acc" value="0987654321" placeholder="Nhập số tài khoản..." oninput="updateAdminQRPreview16()" class="w-full p-2.5 border rounded-lg text-xs bg-white">
+            </div>
+          </div>
+
+          <div class="bg-stone-50 p-3.5 rounded-xl border space-y-2.5">
+            <p class="font-bold text-xs text-gold uppercase">Ngân Hàng Cô Dâu</p>
+            <div>
+              <label class="block text-xs font-medium text-stone-700 mb-1">Ngân Hàng (Chọn hoặc nhập mã BIN / tên NH)</label>
+              <input type="text" id="cfg-bride-bank" list="vietqrBankList" placeholder="VD: 970436 hoặc VCB, MB, BIDV..." oninput="updateAdminQRPreview16()" class="w-full p-2.5 border rounded-lg text-xs bg-white">
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-stone-700 mb-1">STK Cô Dâu</label>
+              <input type="text" id="cfg-bride-acc" value="1234567890" placeholder="Nhập số tài khoản..." oninput="updateAdminQRPreview16()" class="w-full p-2.5 border rounded-lg text-xs bg-white">
+            </div>
+          </div>
+        </div>
+
+        <div id="admin-qr-preview-16" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div id="preview-groom-box-16" class="hidden bg-stone-50 border border-gold/30 rounded-xl p-3 text-center">
+            <p class="text-[11px] font-bold text-[#26332a] uppercase mb-1.5">QR Chú Rể Xem Trước</p>
+            <img id="preview-qr-groom-16" src="" alt="QR Chú Rể" class="w-28 h-28 mx-auto rounded-lg bg-white p-1 border">
+            <p id="preview-text-groom-16" class="text-[11px] text-stone-600 mt-1.5 font-mono"></p>
+          </div>
+          <div id="preview-bride-box-16" class="hidden bg-stone-50 border border-gold/30 rounded-xl p-3 text-center">
+            <p class="text-[11px] font-bold text-[#26332a] uppercase mb-1.5">QR Cô Dâu Xem Trước</p>
+            <img id="preview-qr-bride-16" src="" alt="QR Cô Dâu" class="w-28 h-28 mx-auto rounded-lg bg-white p-1 border">
+            <p id="preview-text-bride-16" class="text-[11px] text-stone-600 mt-1.5 font-mono"></p>
+          </div>
+        </div>
+
+        <datalist id="vietqrBankList">
+          <option value="970422">MB Bank (MB)</option>
+          <option value="970436">Vietcombank (VCB)</option>
+          <option value="970415">VietinBank (ICB)</option>
+          <option value="970418">BIDV (BIDV)</option>
+          <option value="970407">Techcombank (TCB)</option>
+          <option value="970416">ACB (ACB)</option>
+          <option value="970403">Sacombank (STB)</option>
+          <option value="970432">VPBank (VPB)</option>
+          <option value="970423">TPBank (TPB)</option>
+          <option value="970405">Agribank (VBA)</option>
+          <option value="970448">OCB (OCB)</option>
+          <option value="970454">VietCapitalBank / Bản Việt (BVB)</option>
+          <option value="970426">MSB (MSB)</option>
+          <option value="970437">HDBank (HDB)</option>
+          <option value="970427">VietABank (VAB)</option>
+          <option value="970428">Nam A Bank (NAB)</option>
+          <option value="970431">Eximbank (EIB)</option>
+          <option value="970443">SHB (SHB)</option>
+          <option value="970406">DongA Bank (DAB)</option>
+          <option value="970414">OceanBank / MBV (OJB)</option>
+          <option value="970419">NCB (NCB)</option>
+          <option value="970429">SCB (SCB)</option>
+          <option value="970440">SeABank (SSB)</option>
+          <option value="970441">VIB (VIB)</option>
+          <option value="970449">LPBank (LPB)</option>
+          <option value="970438">BaoVietBank (BVB)</option>
+          <option value="970409">BacABank (BAB)</option>
+          <option value="970412">PVcomBank (PVCB)</option>
+          <option value="970424">ShinhanBank (SHBVN)</option>
+          <option value="970425">ABBANK (ABB)</option>
+          <option value="970430">PGBank (PGB)</option>
+          <option value="970452">KienlongBank (KLB)</option>
+          <option value="970458">United Overseas Bank / UOB (UOB)</option>
+          <option value="970457">Woori Bank (WOO)</option>
+          <option value="970460">CIMB (CIMB)</option>
+          <option value="970468">Standard Chartered (SCBL)</option>
+          <option value="970471">Public Bank VN (PBVN)</option>
+          <option value="970476">NongHyup Bank (NHB)</option>
+          <option value="970477">CBBank / VCBNeo (CBB)</option>
+          <option value="970478">GPBank (GPB)</option>
+          <option value="970479">IndovinaBank (IVB)</option>
+          <option value="970480">VRB (VRB)</option>
+          <option value="970481">HSBC (HSBC)</option>
+          <option value="970486">Co-opBank (COOPBANK)</option>
+          <option value="546034">Cake by VPBank (CAKE)</option>
+          <option value="546035">Ubank by VPBank (UBANK)</option>
+          <option value="963388">TIMO (TIMO)</option>
+          <option value="971011">VNPT Money (VNPTMONEY)</option>
+          <option value="971025">Viettel Money (VTLMONEY)</option>
+        </datalist>
+      </div>
+
+
+      <!-- DANH SÁCH KHÁCH MỜI RSVP -->
+      <div class="space-y-3">
+        <h2 class="font-bold text-[#26332a] uppercase text-xs tracking-wider border-b pb-2 flex items-center gap-2">
+          <i class="fas fa-comments text-gold"></i> 5. Phản Hồi Khách Mời (<span id="rsvpTotal">0</span>)
+        </h2>
+        <div id="adminRsvpList" class="max-h-48 overflow-y-auto space-y-2 text-xs bg-stone-50 p-3 rounded-xl border"></div>
+      </div>
+
+      <!-- NÚT LƯU -->
+      <button type="button" onclick="saveAdminConfig()" class="w-full bg-[#26332a] hover:bg-moss-dark text-white font-bold py-3.5 rounded-xl shadow-lg transition text-base">
+        Lưu Cấu Hình Lên Firebase
+      </button>
+
+      <!-- HỘP THÔNG BÁO & SAO CHÉP LINK -->
+      <div id="saveResultBox" class="hidden bg-emerald-50 border border-emerald-300 p-4 rounded-xl space-y-3 text-emerald-900">
+        <p class="font-bold text-xs">🎉 Đã lưu cấu hình thành công! Đường dẫn riêng cho thiệp này:</p>
+        <div class="flex gap-2">
+          <input type="text" id="generatedLink" readonly class="w-full p-2 border rounded text-xs font-mono bg-white">
+          <button type="button" onclick="copyInvitationLink()" class="bg-gold hover:bg-gold-dark text-white font-bold px-4 py-2 rounded text-xs whitespace-nowrap">
+            Sao chép
+          </button>
+        </div>
+        <div>
+          <a id="previewBtn" href="#" target="_blank" class="inline-flex items-center gap-1.5 bg-[#26332a] text-white font-bold px-4 py-2 rounded text-xs hover:bg-moss-dark">
+            <i class="fas fa-external-link-alt"></i> Xem thiệp ngay
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBoBxJvJ1eo6KniFtzC7tTgEOrgxmckndk",
+      authDomain: "thiep-cuoi-online-fa5d4.firebaseapp.com",
+      projectId: "thiep-cuoi-online-fa5d4",
+      storageBucket: "thiep-cuoi-online-fa5d4.firebasestorage.app",
+      messagingSenderId: "677765348842",
+      appId: "1:677765348842:web:001834792642097f5e4693"
+    };
+
+   if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+    const db = firebase.firestore();
+
+    const CLOUDINARY_CLOUD_NAME = "a6goixuq";
+    const CLOUDINARY_UPLOAD_PRESET = "thiep_cuoi_online";
+
+    function triggerUpload(fileInputId) {
+      const input = document.getElementById(fileInputId);
+      if (input) {
+        input.value = "";
+        input.click();
+      }
+    }
+
+    function getCloudinaryFolder() {
+      const rawId = document.getElementById("inviteIdInput")?.value || "";
+      if (window.CloudinaryHelper) {
+        return window.CloudinaryHelper.buildWeddingFolder({
+          templateCode: "mau-19",
+          cardId: rawId
+        });
+      }
+      const cleanId = rawId.trim().toLowerCase().replace(/[^a-z0-9_-]/gi, "") || "mac-dinh";
+      return `thiepcuoi-online/mau-19/${cleanId}`;
+    }
+
+    async function uploadSingleFileToCloudinary(file, folder) {
+      if (window.CloudinaryHelper) {
+        const res = await window.CloudinaryHelper.uploadFileToCloudinary(file, {
+          cloudName: CLOUDINARY_CLOUD_NAME,
+          uploadPreset: CLOUDINARY_UPLOAD_PRESET,
+          folder
+        });
+        return res.url;
+      }
+
+      const formData = new FormData();
+      formData.append("file", file);
+      formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+      if (folder) {
+        formData.append("folder", folder);
+      }
+
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/auto/upload`, {
+        method: "POST",
+        body: formData
+      });
+      const result = await res.json();
+      if (!res.ok || !result.secure_url) {
+        throw new Error(result.error?.message || "Tải file lên Cloudinary thất bại");
+      }
+      return result.secure_url;
+    }
+
+    async function handleFileSelect(fileInput, targetFieldId) {
+      const files = Array.from(fileInput.files || []);
+      if (!files.length) return;
+
+      const file = files[0];
+      const targetEl = document.getElementById(targetFieldId);
+      const statusEl = document.getElementById(`status_${targetFieldId}`);
+      const wrapEl = fileInput.closest(".upload-field-wrap");
+      const buttons = wrapEl ? wrapEl.querySelectorAll("button") : [];
+      const folder = getCloudinaryFolder();
+
+      buttons.forEach(btn => btn.disabled = true);
+      try {
+        if (statusEl) statusEl.textContent = `⏳ Đang tải vào ${folder}: ${file.name}...`;
+        const url = await uploadSingleFileToCloudinary(file, folder);
+        if (targetEl) targetEl.value = url;
+        if (statusEl) statusEl.textContent = `✅ Đã lấy link (${folder}): ${file.name} (nhớ bấm "Lưu Cấu Hình Lên Firebase")`;
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `❌ Lỗi: ${err.message}`;
+        alert(`Lỗi tải lên Cloudinary: ${err.message}`);
+      } finally {
+        buttons.forEach(btn => btn.disabled = false);
+      }
+    }
+
+    async function handleAlbumBatchSelect(fileInput) {
+      const files = Array.from(fileInput.files || []);
+      if (!files.length) return;
+
+      const galleryTextarea = document.getElementById('cfg-gallery');
+      const statusEl = document.getElementById('status_cfg-gallery');
+      const wrapEl = fileInput.closest(".upload-field-wrap");
+      const buttons = wrapEl ? wrapEl.querySelectorAll("button") : [];
+      const folder = getCloudinaryFolder();
+
+      const existingLines = (galleryTextarea.value || "")
+        .split(/\r?\n/)
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      buttons.forEach(btn => btn.disabled = true);
+      try {
+        const uploadedUrls = [];
+        for (let i = 0; i < files.length; i++) {
+          if (statusEl) statusEl.textContent = `⏳ Đang tải (${i + 1}/${files.length}) vào ${folder}: ${files[i].name}...`;
+          const url = await uploadSingleFileToCloudinary(files[i], folder);
+          uploadedUrls.push(url);
+        }
+        galleryTextarea.value = existingLines.concat(uploadedUrls).join('\n');
+        if (statusEl) {
+          statusEl.textContent = `✅ Đã thêm ${uploadedUrls.length} ảnh vào ${folder} (nhớ bấm "Lưu Cấu Hình Lên Firebase")`;
+        }
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `❌ Lỗi: ${err.message}`;
+        alert(`Lỗi tải album lên Cloudinary: ${err.message}`);
+      } finally {
+        buttons.forEach(btn => btn.disabled = false);
+      }
+    }
+
+    const BANK_ALIAS_MAP_16 = {
+      "mb": "970422", "mbbank": "970422", "mb bank": "970422", "quan doi": "970422",
+      "vcb": "970436", "vietcombank": "970436", "ngoai thuong": "970436",
+      "icb": "970415", "vietinbank": "970415", "vietin": "970415", "cong thuong": "970415",
+      "bidv": "970418", "dau tu": "970418",
+      "tcb": "970407", "techcombank": "970407", "techcom": "970407", "ky thuong": "970407",
+      "acb": "970416", "a chau": "970416",
+      "stb": "970403", "sacombank": "970403", "sacom": "970403",
+      "vpb": "970432", "vpbank": "970432", "vp": "970432", "vietnam thinh vuong": "970432",
+      "tpb": "970423", "tpbank": "970423", "tien phong": "970423",
+      "vba": "970405", "agribank": "970405", "agri": "970405", "nong nghiep": "970405",
+      "ocb": "970448", "phuong dong": "970448",
+      "msb": "970426", "maritime": "970426", "hang hai": "970426",
+      "hdb": "970437", "hdbank": "970437",
+      "shb": "970443", "sai gon ha noi": "970443",
+      "vib": "970441", "quoc te": "970441",
+      "lpb": "970449", "lpbank": "970449", "lienvietpostbank": "970449", "lien viet": "970449",
+      "ssb": "970440", "seabank": "970440",
+      "eib": "970431", "eximbank": "970431",
+      "nab": "970428", "nam a": "970428", "namabank": "970428",
+      "cake": "546034", "timo": "963388", "viettel money": "971025", "vnpt money": "971011"
+    };
+
+    function resolveBankCode16(rawBank) {
+      if (!rawBank) return "";
+      const val = rawBank.trim();
+      if (/^\d{6}$/.test(val)) return val;
+      const binMatch = val.match(/\b(\d{6})\b/);
+      if (binMatch) return binMatch[1];
+      const norm = val.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").trim();
+      return BANK_ALIAS_MAP_16[norm] || val;
+    }
+
+    function buildVietQRUrl16(bankInput, accInput, accountName) {
+      const bankCode = resolveBankCode16(bankInput);
+      const accNo = (accInput || "").replace(/\s+/g, "").trim();
+      if (!bankCode || !accNo) return "";
+      let url = `https://img.vietqr.io/image/${encodeURIComponent(bankCode)}-${encodeURIComponent(accNo)}-compact2.png`;
+      const params = new URLSearchParams();
+      if (accountName && accountName.trim()) params.set("accountName", accountName.trim());
+      params.set("addInfo", "Mung cuoi");
+      return `${url}?${params.toString()}`;
+    }
+
+    function updateAdminQRPreview16() {
+      const gName = document.getElementById('cfg-groom')?.value || '';
+      const bName = document.getElementById('cfg-bride')?.value || '';
+      const gBank = document.getElementById('cfg-groom-bank')?.value || '';
+      const gAcc = document.getElementById('cfg-groom-acc')?.value || '';
+      const bBank = document.getElementById('cfg-bride-bank')?.value || '';
+      const bAcc = document.getElementById('cfg-bride-acc')?.value || '';
+
+      const gUrl = buildVietQRUrl16(gBank, gAcc, gName);
+      const gBox = document.getElementById('preview-groom-box-16');
+      if (gUrl) {
+        document.getElementById('preview-qr-groom-16').src = gUrl;
+        document.getElementById('preview-text-groom-16').textContent = `${resolveBankCode16(gBank)} - ${gAcc.trim()}`;
+        gBox.classList.remove('hidden');
+      } else {
+        gBox.classList.add('hidden');
+      }
+
+      const bUrl = buildVietQRUrl16(bBank, bAcc, bName);
+      const bBox = document.getElementById('preview-bride-box-16');
+      if (bUrl) {
+        document.getElementById('preview-qr-bride-16').src = bUrl;
+        document.getElementById('preview-text-bride-16').textContent = `${resolveBankCode16(bBank)} - ${bAcc.trim()}`;
+        bBox.classList.remove('hidden');
+      } else {
+        bBox.classList.add('hidden');
+      }
+    }
+
+    function checkAdminAuth() {
+      let isAuthed = sessionStorage.getItem("admin_authenticated_16");
+      if (isAuthed !== "true") {
+        let pwd = prompt("Vui lòng nhập mật khẩu Quản Trị Admin:");
+        if (pwd === "Thong@121976") {
+          sessionStorage.setItem("admin_authenticated_16", "true");
+          alert("Đăng nhập thành công!");
+        } else {
+          alert("Sai mật khẩu!");
+          window.location.href = "thiep-online-mau-16.html";
+        }
+      }
+    }
+
+    function loadInviteData() {
+      const inviteId = document.getElementById('inviteIdInput').value.trim();
+      if(!inviteId) {
+        alert("Vui lòng nhập ID thiệp (ví dụ: thiep-khach-a)!");
+        return;
+      }
+      document.querySelectorAll('.upload-status').forEach(el => el.textContent = '');
+
+      db.collection('wedding_mau_19').doc(inviteId).get().then(doc => {
+        if (doc.exists) {
+          const data = doc.data();
+          document.getElementById('cfg-groom').value = data.groom || '';
+          document.getElementById('cfg-bride').value = data.bride || '';
+          document.getElementById('cfg-father-groom').value = data.fatherGroom || '';
+          document.getElementById('cfg-mother-groom').value = data.motherGroom || '';
+          document.getElementById('cfg-address-groom').value = data.addressGroom || '';
+          document.getElementById('cfg-father-bride').value = data.fatherBride || '';
+          document.getElementById('cfg-mother-bride').value = data.motherBride || '';
+          document.getElementById('cfg-address-bride').value = data.addressBride || '';
+          document.getElementById('cfg-groom-img').value = data.groomImg || '';
+          document.getElementById('cfg-bride-img').value = data.brideImg || '';
+          document.getElementById('cfg-date').value = data.date || '';
+          document.getElementById('cfg-event-time').value = data.eventTime || '';
+          document.getElementById('cfg-event-loc').value = data.eventLoc || '';
+          document.getElementById('cfg-event-addr').value = data.eventAddr || '';
+          document.getElementById('cfg-party-time').value = data.partyTime || '';
+          document.getElementById('cfg-party-loc').value = data.partyLoc || '';
+          document.getElementById('cfg-party-addr').value = data.partyAddr || '';
+          document.getElementById('cfg-map-url').value = data.mapUrl || '';
+          document.getElementById('cfg-music-url').value = data.musicUrl || '';
+          if (data.gallery) {
+            document.getElementById('cfg-gallery').value = data.gallery.join('\n');
+          }
+          document.getElementById('cfg-groom-bank').value = data.groomBank || '';
+          document.getElementById('cfg-groom-acc').value = data.groomAcc || '';
+          document.getElementById('cfg-bride-bank').value = data.brideBank || '';
+          document.getElementById('cfg-bride-acc').value = data.brideAcc || '';
+          updateAdminQRPreview16();
+          alert("Đã tải dữ liệu thành công cho ID: " + inviteId);
+        } else {
+          alert("ID này chưa có dữ liệu trên hệ thống. Bạn có thể điền thông tin và bấm Lưu để tạo mới!");
+        }
+      });
+
+      db.collection('wedding_mau_19').doc(inviteId).collection('rsvps').orderBy('timestamp', 'desc').onSnapshot(snapshot => {
+        const adminList = document.getElementById('adminRsvpList');
+        adminList.innerHTML = '';
+        let count = 0;
+        snapshot.forEach(doc => {
+          count++;
+          const item = doc.data();
+          const div = document.createElement('div');
+          div.className = 'p-2.5 bg-white rounded border flex justify-between items-center text-xs';
+          div.innerHTML = `<div><strong>${escapeHtml(item.name)}</strong> (${item.status} - ${item.count} khách)<p class="text-stone-500 italic">${escapeHtml(item.wish || 'Không có lời chúc')}</p></div>`;
+          adminList.appendChild(div);
+        });
+        document.getElementById('rsvpTotal').innerText = count;
+      });
+    }
+
+    async function saveAdminConfig() {
+      const inviteId = document.getElementById('inviteIdInput').value.trim();
+      if(!inviteId) {
+        alert("Vui lòng nhập ID thiệp trước khi lưu!");
+        document.getElementById('inviteIdInput').focus();
+        return;
+      }
+
+      const configData = {
+        groom: document.getElementById('cfg-groom').value,
+        bride: document.getElementById('cfg-bride').value,
+        fatherGroom: document.getElementById('cfg-father-groom').value,
+        motherGroom: document.getElementById('cfg-mother-groom').value,
+        addressGroom: document.getElementById('cfg-address-groom').value,
+        fatherBride: document.getElementById('cfg-father-bride').value,
+        motherBride: document.getElementById('cfg-mother-bride').value,
+        addressBride: document.getElementById('cfg-address-bride').value,
+        groomImg: document.getElementById('cfg-groom-img').value,
+        brideImg: document.getElementById('cfg-bride-img').value,
+        date: document.getElementById('cfg-date').value,
+        eventTime: document.getElementById('cfg-event-time').value,
+        eventLoc: document.getElementById('cfg-event-loc').value,
+        eventAddr: document.getElementById('cfg-event-addr').value,
+        partyTime: document.getElementById('cfg-party-time').value,
+        partyLoc: document.getElementById('cfg-party-loc').value,
+        partyAddr: document.getElementById('cfg-party-addr').value,
+        mapUrl: document.getElementById('cfg-map-url').value,
+        musicUrl: document.getElementById('cfg-music-url').value,
+        gallery: document.getElementById('cfg-gallery').value.split('\n').map(s => s.trim()).filter(s => s.length > 0),
+        groomBank: document.getElementById('cfg-groom-bank').value.trim(),
+        groomAcc: document.getElementById('cfg-groom-acc').value.trim(),
+        brideBank: document.getElementById('cfg-bride-bank').value.trim(),
+        brideAcc: document.getElementById('cfg-bride-acc').value.trim(),
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+
+      try {
+        await db.collection('wedding_mau_19').doc(inviteId).set(configData);
+        
+        const baseUrl = window.location.href.replace('admin-mau-19.html', 'thiep-online-mau-19.html');
+        const inviteUrl = `${baseUrl}?id=${encodeURIComponent(inviteId)}`;
+        
+        document.getElementById('generatedLink').value = inviteUrl;
+        document.getElementById('previewBtn').href = inviteUrl;
+        document.getElementById('saveResultBox').classList.remove('hidden');
+        
+        alert('Đã lưu dữ liệu thành công cho ID: ' + inviteId);
+      } catch (err) {
+        alert('Lỗi lưu Firebase: ' + err.message);
+        console.error(err);
+      }
+    }
+
+    function copyInvitationLink() {
+      const input = document.getElementById('generatedLink');
+      input.select();
+      navigator.clipboard.writeText(input.value);
+      alert('Đã sao chép đường dẫn thiệp!');
+    }
+
+    function escapeHtml(text) {
+      if(!text) return '';
+      return text.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' })[m]);
+    }
+
+    window.onload = function() {
+      checkAdminAuth();
+      updateAdminQRPreview16();
+    };
+  </script>
+</body>
+</html>
