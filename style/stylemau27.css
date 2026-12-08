@@ -1,0 +1,588 @@
+
+    /* ================= 2. LỜI NGỎ ================= */
+    .quote-card {
+      background: var(--cream-glass);
+      border: 1px solid rgba(234, 201, 142, 0.3);
+      border-radius: 16px;
+      padding: 32px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-card h2 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .quote-card p {
+      font-size: 14.5px;
+      color: var(--cream-soft);
+      margin-bottom: 12px;
+    }
+
+    /* ================= 3. HAI BÊN GIA ĐÌNH ================= */
+    .family-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .family-box {
+      background: var(--cream-glass);
+      border: 1px solid rgba(234, 201, 142, 0.28);
+      border-radius: 14px;
+      padding: 18px 10px;
+    }
+
+    .family-box .role {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin-bottom: 8px;
+      border-bottom: 1px dashed rgba(234, 201, 142, 0.35);
+      padding-bottom: 6px;
+    }
+
+    .family-box .parents {
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--cream);
+      line-height: 1.6;
+    }
+
+    .family-box .addr {
+      font-size: 12.5px;
+      color: var(--cream-soft);
+      margin-top: 6px;
+    }
+
+    .announce-text {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 16px;
+      color: var(--peach-light);
+      margin: 18px 0 24px;
+    }
+
+    .couple-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .couple-card { text-align: center; }
+
+    .couple-avatar {
+      width: 136px;
+      height: 170px;
+      margin: 0 auto 12px;
+      border-radius: 70px 70px 12px 12px;
+      padding: 5px;
+      border: 1.5px solid var(--gold);
+      overflow: hidden;
+    }
+
+    .couple-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 65px 65px 8px 8px;
+    }
+
+    .couple-card span {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+    }
+
+    .couple-card h3 {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--cream);
+      margin-top: 4px;
+    }
+
+    /* ================= 4. THƯ MỜI ================= */
+    .invite-card {
+      background: rgba(244, 236, 220, 0.96);
+      color: var(--olive-dark);
+      border-radius: 18px;
+      padding: 32px 20px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .invite-card .guest-label {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--olive-main);
+    }
+
+    .invite-card .guest-name {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--crimson);
+      margin: 4px 0 8px;
+    }
+
+    .invite-time-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 22px 0;
+      padding: 14px 0;
+      border-top: 1px solid rgba(107, 123, 95, 0.25);
+      border-bottom: 1px solid rgba(107, 123, 95, 0.25);
+    }
+
+    .invite-time-col { flex: 1; }
+    .invite-time-col .big-num {
+      font-family: var(--font-serif);
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--olive-dark);
+      line-height: 1;
+    }
+    .invite-time-col .label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+      color: var(--olive-main);
+    }
+    .invite-time-divider { width: 1px; height: 46px; background: rgba(107, 123, 95, 0.35); }
+
+    .invite-venue h3 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--olive-dark);
+      margin: 6px 0 4px;
+    }
+    .invite-venue p { font-size: 13.5px; color: #55644B; }
+
+    /* ================= 5. CHUYỆN TÌNH YÊU ================= */
+    .timeline {
+      position: relative;
+      padding-left: 22px;
+      text-align: left;
+      margin-top: 16px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 6px;
+      bottom: 6px;
+      width: 1.5px;
+      background: linear-gradient(180deg, var(--gold), var(--peach), var(--gold));
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 24px;
+      background: var(--cream-glass);
+      border: 1px solid rgba(234, 201, 142, 0.25);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -21px;
+      top: 20px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--peach);
+      border: 2px solid var(--cream);
+    }
+
+    .timeline-date {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .timeline-item h3 {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--cream);
+      margin: 4px 0 6px;
+    }
+
+    .timeline-item p { font-size: 13.5px; color: var(--cream-soft); }
+
+    /* ================= 6. NGHI LỄ GIA TIÊN ================= */
+    .ceremony-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .ceremony-card {
+      background: var(--cream-glass);
+      border: 1px solid rgba(234, 201, 142, 0.32);
+      border-radius: 14px;
+      padding: 20px 12px;
+    }
+
+    .ceremony-card h3 { font-family: var(--font-serif); font-size: 18px; color: var(--gold); margin-bottom: 8px; }
+    .ceremony-card .time { font-size: 12.5px; font-weight: 600; color: var(--peach-light); margin-bottom: 8px; }
+    .ceremony-card p { font-size: 13px; color: var(--cream-soft); }
+
+    /* ================= 7. LỊCH THÁNG & ĐẾM NGƯỢC ================= */
+    .calendar-box {
+      background: var(--cream);
+      color: var(--olive-dark);
+      border-radius: 16px;
+      padding: 20px 16px;
+      border: 1.5px solid var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .calendar-header {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--olive-dark);
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .cal-day-name { font-weight: 700; color: var(--olive-main); padding-bottom: 6px; }
+    .cal-cell {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      font-weight: 500;
+    }
+
+    .cal-cell.wedding-day {
+      background: var(--crimson);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 4px 10px rgba(158, 42, 43, 0.4);
+      animation: pulseSeal 2s infinite;
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #2b3325;
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 12px 24px;
+      border-radius: 30px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      transition: transform 0.25s ease;
+    }
+
+    .btn-gold:hover { transform: translateY(-2px); }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .cd-item {
+      background: var(--cream-glass);
+      border: 1px solid rgba(234, 201, 142, 0.35);
+      border-radius: 12px;
+      padding: 14px 6px;
+    }
+
+    .cd-item span {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+
+    .cd-item small {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--cream-soft);
+    }
+
+    /* ================= 8. CHƯƠNG TRÌNH HÔN LỄ & BẢN ĐỒ ================= */
+    .schedule-list { display: flex; flex-direction: column; gap: 12px; }
+    .schedule-row {
+      display: flex;
+      align-items: center;
+      background: var(--cream-glass);
+      border: 1px solid rgba(234, 201, 142, 0.25);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+
+    .schedule-time {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--gold);
+      width: 75px;
+      text-align: left;
+      border-right: 1px solid rgba(234, 201, 142, 0.3);
+    }
+
+    .schedule-event { padding-left: 16px; font-size: 15px; font-weight: 500; color: var(--cream); }
+
+    .map-frame {
+      width: 100%;
+      height: 230px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold);
+      margin: 16px 0;
+    }
+
+    /* ================= 9. DRESSCODE ================= */
+    .dresscode-swatches { display: flex; justify-content: center; gap: 18px; margin-top: 22px; }
+    .swatch-item { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .swatch-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--cream);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+    }
+    .swatch-item span { font-size: 12px; color: var(--cream-soft); }
+
+    /* ================= 10. ALBUM ẢNH CƯỚI ================= */
+    .album-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .album-item {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(234, 201, 142, 0.35);
+      aspect-ratio: 3/4;
+      cursor: pointer;
+    }
+    .album-item.wide { grid-column: span 2; aspect-ratio: 16/10; }
+    .album-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; display: block; }
+    .album-item:hover img { transform: scale(1.06); }
+
+    /* ================= 11. SỔ KÝ TÊN CHÚC PHÚC ================= */
+    .signature-box {
+      background: var(--cream);
+      border-radius: 16px;
+      padding: 14px;
+      border: 1.5px solid var(--gold);
+      color: var(--olive-dark);
+    }
+
+    #sig-canvas {
+      width: 100%;
+      height: 150px;
+      background: #fffdf9;
+      border: 1px dashed #b4bda9;
+      border-radius: 10px;
+      touch-action: none;
+      cursor: crosshair;
+      display: block;
+    }
+
+    .sig-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+    .btn-outline-sm {
+      padding: 5px 14px;
+      font-size: 12px;
+      border-radius: 20px;
+      border: 1px solid var(--olive-main);
+      background: transparent;
+      color: var(--olive-dark);
+      cursor: pointer;
+    }
+
+    /* ================= 12. FORM RSVP & LỜI CHÚC ================= */
+    .form-card {
+      background: var(--cream-glass);
+      border: 1px solid rgba(234, 201, 142, 0.32);
+      border-radius: 16px;
+      padding: 22px 18px;
+      text-align: left;
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 13px; color: var(--gold); margin-bottom: 6px; }
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(234, 201, 142, 0.4);
+      background: rgba(244, 236, 220, 0.95);
+      color: var(--olive-dark);
+      font-family: var(--font-body);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .radio-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .radio-option {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(234, 201, 142, 0.4);
+      background: rgba(244, 236, 220, 0.1);
+      color: var(--cream);
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .radio-option input { accent-color: var(--gold); }
+
+    .wishes-list {
+      margin-top: 20px;
+      max-height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .wish-item {
+      background: rgba(244, 236, 220, 0.12);
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .wish-item strong { font-family: var(--font-serif); color: var(--gold); font-size: 15px; display: block; margin-bottom: 4px; }
+    .wish-item p { font-size: 13.5px; color: var(--cream-soft); }
+    .wish-item img.sig-preview {
+      max-height: 55px;
+      margin-top: 6px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 6px;
+      padding: 2px 6px;
+    }
+
+    /* ================= 13. HỘP MỪNG CƯỚI ================= */
+    .lixi-envelope {
+      width: 220px;
+      height: 290px;
+      margin: 20px auto;
+      background: linear-gradient(145deg, #b8292b 0%, #8a1618 100%);
+      border-radius: 16px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 16px 35px rgba(0,0,0,0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.35s ease;
+    }
+    .lixi-envelope:hover { transform: translateY(-5px) scale(1.02); }
+    .lixi-envelope::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(234, 201, 142, 0.55);
+      border-radius: 10px;
+    }
+
+    .lixi-seal {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--crimson-dark);
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .lixi-envelope h4 { font-family: var(--font-script); font-size: 34px; color: var(--gold); font-weight: 400; }
+    .lixi-envelope p { font-size: 12px; color: var(--cream); margin-top: 6px; opacity: 0.9; }
+
+    .qr-cards-grid {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+      animation: fadeInScale 0.5s ease forwards;
+    }
+    .qr-cards-grid.active { display: grid; }
+    @keyframes fadeInScale { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+
+    .qr-card {
+      background: var(--cream);
+      color: var(--olive-dark);
+      border-radius: 14px;
+      padding: 14px 10px;
+      border: 1.5px solid var(--gold);
+    }
+    .qr-card .role-tag { font-family: var(--font-serif); font-weight: 700; font-size: 15px; color: var(--crimson); margin-bottom: 8px; }
+    .qr-card img { width: 100%; max-width: 145px; aspect-ratio: 1; border-radius: 8px; border: 1px solid #ddd; cursor: zoom-in; background: #fff; }
+    .qr-card .bank-info { font-size: 11.5px; margin-top: 8px; line-height: 1.45; font-weight: 600; }
+    .copy-btn { margin-top: 8px; padding: 5px 12px; font-size: 11px; border-radius: 14px; border: none; background: var(--olive-main); color: #fff; cursor: pointer; }
+
+    /* ================= 14. THANK YOU FOOTER ================= */
+    .thankyou-section {
+      padding: 60px 24px 80px;
+      background: linear-gradient(180deg, transparent 0%, rgba(44, 53, 39, 0.85) 100%);
+    }
+    .thankyou-section h2 { font-family: var(--font-script); font-size: 56px; color: var(--gold); font-weight: 400; }
+    .thankyou-section p { font-size: 14px; color: var(--cream-soft); margin: 12px 0 20px; }
+    .thankyou-names { font-family: var(--font-serif); font-size: 20px; letter-spacing: 2px; color: var(--cream); }
+
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox-modal.show { display: flex; }
+    .lightbox-modal img { max-width: 92%; max-height: 85vh; border-radius: 12px; border: 2px solid var(--gold); background: #fff; }
