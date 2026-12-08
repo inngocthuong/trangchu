@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên hệ</title>
+    <link rel="icon" type="image/png" href="anh/logo.png">
+    <link rel="stylesheet" href="style/stylegiaodienchung.css">
+    <style>
+      /* ==========================================================================
+   PHẦN RIÊNG: LIÊN HỆ (lienhe.html)
+   ========================================================================== */
+.container-lienhe {
+    max-width: 650px;
+    margin: 30px auto 40px;
+    padding: 28px 30px 30px;
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #e7e7e7;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.07);
+    box-sizing: border-box;
+}
+
+.container-lienhe h2 {
+    margin: 0;
+    padding-bottom: 13px;
+    text-align: center;
+    color: #0f5132;
+    font-size: 25px;
+    font-weight: 700;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.lienhe-mo-ta {
+    margin: 16px 0 25px;
+    text-align: center;
+    color: #777777;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    width: 100%;
+    margin: 0 0 7px 0;
+    padding: 0;
+    text-align: left !important;
+    color: #333333;
+    font-size: 14px;
+    font-weight: 600;
+    box-sizing: border-box;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d8d8d8;
+    border-radius: 7px;
+    background: #fafafa;
+    color: #333333;
+    font-size: 15px;
+    font-family: inherit;
+    box-sizing: border-box;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    background: #ffffff;
+    border-color: #1689b5;
+    box-shadow: 0 0 0 3px rgba(22, 137, 181, 0.1);
+}
+
+.form-group textarea {
+    min-height: 135px;
+    resize: vertical;
+}
+
+.btn-submit {
+    width: 100%;
+    margin-top: 3px;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 7px;
+    background: #0f5132;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-submit:hover {
+    background: #146d43;
+    box-shadow: 0 5px 15px rgba(139, 0, 0, 0.18);
+}
+
+.btn-submit:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.thong-bao-lienhe {
+    display: none;
+    margin-top: 16px;
+    padding: 12px 15px;
+    border-radius: 7px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.thanh-cong {
+    display: block;
+    background: #edf8f0;
+    color: #247a3d;
+    border: 1px solid #b9dfc2;
+}
+
+.loi {
+    display: block;
+    background: #fff3f3;
+    color: #a12626;
+    border: 1px solid #efc1c1;
+}
+
+        /*-------- TIÊU ĐỀ DANH MỤC CÓ GẠCH DÁI DƯỚI ------------*/
+.cum-tieu-de-danh-muc {
+    max-width: 1200px; /* Bạn có thể chỉnh lại số này trùng với max-width khối nội dung của bạn */
+    margin: 30px auto 25px auto; /* Khoảng cách trên và dưới dòng tiêu đề */
+    padding: 0 15px;
+    width: 100%;
+    box-sizing: border-box;}
+    /* Định dạng cho chữ h2 bên trong khối */
+.cum-tieu-de-danh-muc h2 {
+    font-weight: bold;
+    text-transform: uppercase; /* Ép chữ luôn viết hoa */
+    margin: 0;
+    padding-bottom: 10px; /* Khoảng cách giữa chữ và đường gạch dưới */
+    
+    /* ĐƯỜNG GẠCH NGANG DÀI HẾT KHUNG NỘI DUNG */
+    /* Lệnh currentColor giúp đường gạch tự động đổi màu theo màu của chữ h2 bên trên */
+    border-bottom: 2px solid currentColor; }
+
+@media (max-width: 600px) {
+    .container-lienhe {
+        margin: 20px 12px 30px;
+        padding: 22px 18px 24px;
+        border-radius: 12px;
+    }
+
+    .container-lienhe h2 {
+        font-size: 22px;
+    }
+
+    .lienhe-mo-ta {
+        font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        font-size: 16px;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- 1. BANNER MOBILE CỬA HÀNG -->
+    <div class="banner-mobile">
+        <a href="index.html"><img src="anh/banner-mobile.png" alt="Banner Điện Thoại"></a>
+    </div>
+
+    <!-- THANH TÌM KIẾM RIÊNG CHO MOBILE -->
+    <div class="mobile-search-bar">
+        <form id="mobile-search-form" action="tim-kiem.html" method="get">
+            <input type="text" id="mobile-search-input" name="code" placeholder="Tìm mã hoặc tên thiệp..." autocomplete="off">
+            <button type="submit" id="mobile-search-btn">🔍</button>
+        </form>
+    </div>
+
+    <!-- 1. BANNER DESKTOP CỬA HÀNG -->
+    <div class="banner">
+        <img src="anh/banner.png" alt="Nhà In Thiệp Cưới Ngọc Thương - Mẫu Thiệp Cưới Đẹp Tại Đồng Nai">
+        <div class="banner-content">
+            <div class="banner-search">
+                <form id="search-form" action="tim-kiem.html" method="get">
+                    <input type="text" id="search-input" name="code" placeholder="Tìm mã hoặc tên thiệp..." autocomplete="off">
+                    <button type="submit" id="search-btn">🔍</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- 2. THANH MENU HÀNG HÓA -->
+
+      <nav class="navbar">
+        <ul class="main-menu">
+            <li class="menu-item"><a href="index.html">Trang Chủ</a></li>
+            <li class="menu-item"><a href="gioi-thieu.html">Giới Thiệu</a></li>
+            <li class="menu-item">
+                <a href="mau-thiep-cuoi.html">Mẫu Thiệp Cưới ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="thiepcuoi-kts-dq-06.html">Thiệp Cưới KTS DQ-06</a></li>
+                    <li><a href="thiepcuoi-hiendai.html">Thiệp Cưới Hiện Đại</a></li>
+                    <li><a href="thiepcuoi-truyenthong.html">Thiệp Cưới Truyền Thống</a></li>
+                    <li><a href="thiepcuoi-docquyen.html">Thiệp Cưới Độc Quyền KTS</a></li>
+                    <li><a href="thiepcuoi-dq-25.html">Thiệp Cưới DQ_25</a></li>
+                </ul>
+            </li>
+            <li class="menu-item">
+                <a href="mau-thiep-moi.html">Thiệp Mời ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="thiep-tangia.html">Thiệp Tân Gia</a></li>
+                    <li><a href="thiep-sinhnhat.html">Thiệp Sinh Nhật</a></li>
+                    <li><a href="thiep-taon.html">Thiệp Công Giáo</a></li>
+                </ul>
+            </li>
+            <li class="menu-item"><a href="thiepcuoi-online.html">Thiệp Cưới Online</a></li>
+            <li class="menu-item">
+                <a href="huong-dan-dat-thiep.html">Hướng Dẫn ▾</a>
+                <ul class="dropdown-menu">
+                    <li><a href="huong-dan-dat-thiep.html">Hướng dẫn đặt thiệp</a></li>
+                    <li><a href="huong-dan-viet-thiep.html">Hướng dẫn viết thiệp cưới</a></li>
+                </ul>
+            </li>
+            <li class="menu-item"><a href="lienhe.html">Liên Hệ</a></li>
+        </ul>
+    </nav>
+
+    <!-- MENU MOBILE -->
+    <nav class="navbar-mobile">
+        <details class="mobile-dropdown">
+            <summary class="mobile-dropdown-btn">Sản Phẩm ▾</summary>
+            <div class="mobile-dropdown-content">
+                <a href="index.html">📌 Tất Cả Mẫu Thiệp</a>
+                <a href="thiepcuoi-kts-dq-06.html">Thiệp Cưới KTS DQ-06</a>
+                <a href="thiepcuoi-hiendai.html">Mẫu Thiệp Hiện Đại</a>
+                <a href="thiepcuoi-truyenthong.html">Mẫu Thiệp Truyền Thống</a>
+                <a href="thiepcuoi-docquyen.html">Mẫu Thiệp Độc Quyền KTS</a>
+                <a href="thiepcuoi-dq-25.html">Mẫu Thiệp DQ_25</a>
+                <a href="thiep-tangia.html">Thiệp Tân Gia</a>
+                <a href="thiep-sinhnhat.html">Thiệp Sinh Nhật</a>
+                <a href="thiep-taon.html">Thiệp Công Giáo</a>
+            </div>
+        </details>
+        <a href="thiepcuoi-online.html">Thiệp Online</a>
+        <details class="mobile-dropdown">
+            <summary class="mobile-dropdown-btn">Hướng dẫn ▾</summary>
+            <div class="mobile-dropdown-content">
+                <a href="huong-dan-dat-thiep.html">Hướng dẫn đặt thiệp</a>
+                <a href="huong-dan-viet-thiep.html">Hướng dẫn viết thiệp cưới</a>
+            </div>
+        </details>
+        <a href="gioi-thieu.html">Giới Thiệu</a>
+    </nav>
+
+    <!-- KHỐI TIÊU ĐỀ DANH MỤC CÓ ĐƯỜNG GẠCH DÀI -->
+<div class="cum-tieu-de-danh-muc">
+    
+    <!-- Bạn có thể chỉnh căn lề (left, center, right) và màu sắc ngay tại dòng h2 này -->
+    <h2 style="text-align: left; color: #03749d; font-size: 24px;">LIÊN HỆ</h2>
+
+</div>
+
+<!---------------------------------NOI DUNG--------------------------------------------->
+<style>
+/* ================================
+   FORM LIÊN HỆ 
+   ================================ */
+
+.container-lienhe {
+    max-width: 650px;
+    margin: 30px auto 40px;
+    padding: 28px 30px 30px;
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #e7e7e7;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.07);
+    box-sizing: border-box;
+}
+
+/* Tiêu đề */
+.container-lienhe h2 {
+    margin: 0;
+    padding-bottom: 13px;
+    text-align: center;
+    color: #0F5132;
+    font-size: 25px;
+    font-weight: 700;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+/* Dòng giới thiệu */
+.lienhe-mo-ta {
+    margin: 16px 0 25px;
+    text-align: center;
+    color: #777;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Nhóm nhập */
+.form-group {
+    margin-bottom: 18px;
+}
+
+/* Nhãn */
+.form-group label {
+    display: block;
+    width: 100%;
+    margin: 0 0 7px 0;
+    padding: 0;
+    text-align: left !important;
+    color: #333;
+    font-size: 14px;
+    font-weight: 600;
+    box-sizing: border-box;
+}
+
+/* Ô nhập */
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d8d8d8;
+    border-radius: 7px;
+    background: #fafafa;
+    color: #333;
+    font-size: 15px;
+    font-family: inherit;
+    box-sizing: border-box;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+/* Khi bấm vào ô */
+.form-group input:focus,
+.form-group textarea:focus {
+    background: #fff;
+    border-color: #1689b5;
+    box-shadow: 0 0 0 3px rgba(22, 137, 181, 0.10);
+}
+
+/* Ô lời nhắn */
+.form-group textarea {
+    min-height: 135px;
+    resize: vertical;
+}
+
+/* Nút gửi */
+.btn-submit {
+    width: 100%;
+    margin-top: 3px;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 7px;
+    background: #0F5132;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* Hover */
+.btn-submit:hover {
+    background: #146d43;
+    box-shadow: 0 5px 15px rgba(139, 0, 0, 0.18);
+}
+
+/* Khi đang gửi */
+.btn-submit:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Thông báo */
+.thong-bao-lienhe {
+    display: none;
+    margin-top: 16px;
+    padding: 12px 15px;
+    border-radius: 7px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Thành công */
+.thanh-cong {
+    display: block;
+    background: #edf8f0;
+    color: #247a3d;
+    border: 1px solid #b9dfc2;
+}
+
+/* Lỗi */
+.loi {
+    display: block;
+    background: #fff3f3;
+    color: #a12626;
+    border: 1px solid #efc1c1;
+}
+
+
+/* ================================
+   ĐIỆN THOẠI
+   ================================ */
+
+@media (max-width: 600px) {
+
+    .container-lienhe {
+        margin: 20px 12px 30px;
+        padding: 22px 18px 24px;
+        border-radius: 12px;
+    }
+
+    .container-lienhe h2 {
+        font-size: 22px;
+    }
+
+    .lienhe-mo-ta {
+        font-size: 14px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        font-size: 16px;
+    }
+}
+</style>
+
+
+<!-- ================================
+     FORM LIÊN HỆ
+     ================================ -->
+
+<div class="container-lienhe">
+
+    <h2>Gửi lời nhắn</h2>
+
+    <p class="lienhe-mo-ta">
+        Quý khách hàng có thể gửi lời nhắn hoặc ý kiến
+        đến Thiệp cưới Ngọc Thương qua biểu mẫu dưới đây.
+    </p>
+
+
+    <form id="formLienHe"
+          action="https://api.web3forms.com/submit"
+          method="POST">
+
+        <!-- ACCESS KEY -->
+        <input type="hidden"
+               name="access_key"
+               value="34b7bb6a-edd5-4da8-a57f-df2c0ce8cbc1">
+
+
+        <!-- TÊN HIỂN THỊ -->
+        <input type="hidden"
+               name="from_name"
+               id="fromName"
+               value="Website Thiệp cưới Ngọc Thương">
+
+
+        <!-- TIÊU ĐỀ EMAIL -->
+        <input type="hidden"
+               name="subject"
+               value="Có lời nhắn liên hệ mới từ Website Thiệp cưới Ngọc Thương">
+
+
+        <!-- EMAIL TRẢ LỜI -->
+        <input type="hidden"
+               name="replyto"
+               id="replyTo"
+               value="">
+
+
+        <!-- NỘI DUNG EMAIL -->
+        <input type="hidden"
+               name="message"
+               id="emailMessage"
+               value="">
+
+
+        <!-- CHỐNG SPAM -->
+        <input type="checkbox"
+               name="botcheck"
+               style="display:none;">
+
+
+        <!-- HỌ VÀ TÊN -->
+        <div class="form-group">
+
+            <label for="name">
+                Họ và Tên
+            </label>
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Nhập họ và tên của bạn..."
+                required>
+
+        </div>
+
+
+        <!-- EMAIL -->
+        <div class="form-group">
+
+            <label for="email">
+                Email
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Nhập địa chỉ email của bạn..."
+                required>
+
+        </div>
+
+
+        <!-- LỜI NHẮN -->
+        <div class="form-group">
+
+            <label for="messageText">
+                Lời nhắn
+            </label>
+
+            <textarea
+                id="messageText"
+                rows="5"
+                placeholder="Bạn muốn nhắn gửi điều gì đến chúng tôi?"
+                required></textarea>
+
+        </div>
+
+
+        <!-- NÚT GỬI -->
+        <button
+            type="submit"
+            class="btn-submit"
+            id="btnGui">
+
+            Gửi Tin Nhắn
+
+        </button>
+
+
+        <!-- THÔNG BÁO -->
+        <div
+            id="thongBao"
+            class="thong-bao-lienhe">
+        </div>
+
+    </form>
+
+</div>
+
+
+<script>
+
+document.getElementById("formLienHe").addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const form = this;
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("messageText").value.trim();
+
+    const button = document.getElementById("btnGui");
+    const thongBao = document.getElementById("thongBao");
+
+    /* Tạo nội dung email tiếng Việt */
+    const emailContent =
+        "HỌ VÀ TÊN: " + name +
+        "\n\n" +
+        "EMAIL: " + email +
+        "\n\n" +
+        "LỜI NHẮN:\n" +
+        message;
+
+
+    /* Đưa thông tin vào Web3Forms */
+    document.getElementById("emailMessage").value = emailContent;
+
+    document.getElementById("fromName").value =
+        name + " - Website Thiệp cưới Ngọc thương";
+
+    document.getElementById("replyTo").value = email;
+
+
+    /* Trạng thái đang gửi */
+    button.disabled = true;
+    button.innerHTML = "⏳ Đang gửi...";
+
+    thongBao.className = "thong-bao-lienhe";
+    thongBao.innerHTML = "";
+
+
+    try {
+
+        const response = await fetch(form.action, {
+            method: "POST",
+            body: new FormData(form)
+        });
+
+        const data = await response.json();
+
+
+        if (data.success) {
+
+            thongBao.className =
+                "thong-bao-lienhe thanh-cong";
+
+            thongBao.innerHTML =
+                "✓ Cảm ơn bạn! Lời nhắn đã được gửi thành công đến Thiệp cưới Ngọc thương.";
+
+            /* Xóa form */
+            document.getElementById("name").value = "";
+            document.getElementById("email").value = "";
+            document.getElementById("messageText").value = "";
+
+        } else {
+
+            throw new Error(
+                data.message || "Không thể gửi tin nhắn."
+            );
+
+        }
+
+    } catch (error) {
+
+        thongBao.className =
+            "thong-bao-lienhe loi";
+
+        thongBao.innerHTML =
+            "✕ Rất tiếc, chưa thể gửi lời nhắn. Vui lòng thử lại sau.";
+
+    }
+
+
+    /* Khôi phục nút */
+    button.disabled = false;
+    button.innerHTML = "Gửi Tin Nhắn";
+
+});
+
+        //----HÀM TÌM KIẾM-----
+        document.addEventListener("DOMContentLoaded", function () {
+    const searchForm = document.getElementById("search-form");
+    const searchInput = document.getElementById("search-input");
+    const searchBtn = document.getElementById("search-btn");
+
+    function goSearch() {
+        if (!searchInput) return;
+        const code = searchInput.value.trim();
+        window.location.href = code
+            ? `tim-kiem.html?code=${encodeURIComponent(code)}`
+            : "tim-kiem.html";
+    }
+
+    if (searchForm) {
+        searchForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            goSearch();
+        });
+    }
+
+    if (searchBtn) {
+        searchBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            goSearch();
+        });
+    }
+});
+
+</script>
+
+    <!-------------------------- 4. CHÂN TRANG (FOOTER) ------------------------>
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>🏠 NHÀ IN THIỆP CƯỚI NGỌC THƯƠNG</h3>
+                <p><strong>Cơ sở in:</strong> In ấn thiệp cưới cao cấp Ngọc Thương</p>
+                <p><strong>Địa chỉ xưởng:</strong> 135, Tổ 6 - Ấp 8 - Xuân Đông - Tp. Đồng Nai</p>
+            </div>
+            <div class="footer-col">
+                <h3>⏰ THỜI GIAN LÀM VIỆC</h3>
+                <p><strong>Tư vấn trực tiếp:</strong> 08:00 - 21:00 (Hàng ngày)</p>
+                <p><strong>Hỗ trợ trực tuyến:</strong> 24/7 qua Zalo / 0773060379</p>
+            </div>
+            <div class="footer-col">
+                <h3>🔗 CHÍNH SÁCH DỊCH VỤ</h3>
+                <ul class="footer-links">
+                    <li><a href="huong-dan-dat-thiep.html" target="_blank" rel="noopener noreferrer">▶ Hướng dẫn đặt thiệp</a></li>
+                    <li><a href="huong-dan-viet-thiep.html" target="_blank" rel="noopener noreferrer">▶ Hướng dẫn viết thiệp cưới</a></li>
+                    <li><a href="gioi-thieu.html" target="_blank" rel="noopener noreferrer">▶ Giao hàng tận nơi toàn quốc</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>© 2026 Thiệp Cưới Ngọc Thương - Tinh Tế Trong Từng Đường Nét</p>
+        </div>
+    </footer>
+
+    <!-- FOOTER MOBILE -->
+    <div class="footer-mobile">
+        <h4>THIỆP CƯỚI NGỌC THƯƠNG</h4>
+        <p>📍 135, Tổ 6, Ấp 8, Xuân Đông,Tp. Đồng Nai</p>
+        <div class="footer-mobile-actions">
+            <a href="tel:0773060379">📞 Gọi Ngay</a>
+            <a href="https://zalo.me/0773060379" target="_blank">💬 Nhắn Zalo</a>
+        </div>
+        <div class="footer-mobile-copy">
+            © 2026 Thiệp Cưới Ngọc Thương
+        </div>
+    </div>
+
+</body>
+</html>
